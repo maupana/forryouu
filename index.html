@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💗</title>
+
+<style>
+body{
+margin:0;
+background:white;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:Arial,sans-serif;
+}
+
+.container{
+width:80%;
+max-width:850px;
+text-align:center;
+padding:20px;
+}
+
+.text{
+font-size:28px;
+font-weight:bold;
+color:#ff8fb8;
+line-height:1.8;
+white-space:pre-wrap;
+}
+
+.love{
+position:absolute;
+top:-50px;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<div id="text" class="text"></div>
+</div>
+
+<script>
+
+const sentences=[
+"haii sayang, gimana kamu hari ini?",
+"capek yaa?",
+"kalo ada apa apa cerita yaa?",
+"walaupun cuma pengen didengar cerita ajaa yaa?",
+"owkkeei?",
+"disini ada aku kok yang selalu mendengarkan keluh kesah kamu setiap harinya.",
+"sama satu lagi, kamu harus tetap semangat menjalani hidup kamu yaa sayangku, jangan putus asa.",
+"disini aku sekalian meminta maaf kalau selama ini aku banyak salah hehee, maaff yyaaa sayangg 💗"
+];
+
+const text=document.getElementById("text");
+
+let index=0;
+
+function typeText(sentence,char=0){
+
+if(char===0){
+text.innerHTML+="\n";
+}
+
+if(char<sentence.length){
+
+text.innerHTML+=sentence.charAt(char);
+
+setTimeout(()=>{
+typeText(sentence,char+1);
+},25);
+
+}else{
+
+setTimeout(nextSentence,500);
+
+}
+
+}
+
+function nextSentence(){
+
+index++;
+
+if(index<sentences.length){
+
+typeText(sentences[index]);
+
+}else{
+
+// TEKS SELESAI → JEDA 3 DETIK
+setTimeout(()=>{
+loveRain();
+},3000);
+
+}
+
+}
+
+function start(){
+
+text.innerHTML="";
+index=0;
+typeText(sentences[0]);
+
+}
+
+function loveRain(){
+
+for(let i=0;i<60;i++){
+
+setTimeout(()=>{
+
+let love=document.createElement("div");
+
+love.className="love";
+
+love.innerHTML=Math.random()>0.5?"🩷":"🤍";
+
+love.style.left=Math.random()*100+"vw";
+
+love.style.fontSize=
+(Math.random()*25+20)+"px";
+
+love.style.animationDuration=
+(Math.random()*2+3)+"s";
+
+document.body.appendChild(love);
+
+setTimeout(()=>{
+love.remove();
+},5000);
+
+},i*80);
+
+}
+
+// setelah hujan love selesai → ulang lagi
+setTimeout(()=>{
+start();
+},8000);
+
+}
+
+start();
+
+</script>
+
+</body>
+</html>
